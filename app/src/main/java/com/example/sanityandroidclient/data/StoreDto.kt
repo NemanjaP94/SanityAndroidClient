@@ -1,4 +1,4 @@
-package com.example.sanityandroidclient.data.remote.dto
+package com.example.sanityandroidclient.data
 
 import com.example.sanityandroidclient.domain.model.Store
 import kotlinx.serialization.Serializable

@@ -1,8 +1,9 @@
 package com.example.sanityandroidclient.di
 
 import com.example.sanityandroidclient.BuildConfig
-import com.example.sanityandroidclient.data.remote.SanityConfig
-import com.example.sanityandroidclient.data.remote.api.SanityService
+import com.example.sanityandroidclient.data.SanityConfig
+import com.example.sanityandroidclient.data.graphql.api.SanityGraphQlService
+import com.example.sanityandroidclient.data.groq.api.SanityService
 import com.jakewharton.retrofit2.converter.kotlinx.serialization.asConverterFactory
 import dagger.Module
 import dagger.Provides
@@ -51,5 +52,10 @@ object NetworkModule {
     @Singleton
     fun provideSanityApi(retrofit: Retrofit): SanityService =
         retrofit.create(SanityService::class.java)
+
+    @Provides
+    @Singleton
+    fun provideSanityGraphQlApi(retrofit: Retrofit): SanityGraphQlService =
+        retrofit.create(SanityGraphQlService::class.java)
 }
 

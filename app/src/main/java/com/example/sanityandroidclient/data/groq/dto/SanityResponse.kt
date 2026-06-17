@@ -1,4 +1,4 @@
-package com.example.sanityandroidclient.data.remote.dto
+package com.example.sanityandroidclient.data.groq.dto
 
 import kotlinx.serialization.Serializable
 

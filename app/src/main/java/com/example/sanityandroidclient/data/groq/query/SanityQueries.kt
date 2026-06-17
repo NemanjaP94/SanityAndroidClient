@@ -1,4 +1,4 @@
-package com.example.sanityandroidclient.data.remote.query
+package com.example.sanityandroidclient.data.groq.query
 
 // GROQ queries for Sanity API
 object SanityQueries {

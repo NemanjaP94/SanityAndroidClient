@@ -4,6 +4,7 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.example.sanityandroidclient.domain.model.Store
 import com.example.sanityandroidclient.domain.usecase.GetStoresUseCase
+import com.example.sanityandroidclient.domain.usecase.GetStoresUseCaseGraphQl
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -21,6 +22,7 @@ sealed interface StoresUiState {
 @HiltViewModel
 class StoreViewModel @Inject constructor(
     private val getStores: GetStoresUseCase,
+    private val getStoresGraphQl: GetStoresUseCaseGraphQl,
 ) : ViewModel() {
 
     private val _uiState = MutableStateFlow<StoresUiState>(StoresUiState.Loading)
