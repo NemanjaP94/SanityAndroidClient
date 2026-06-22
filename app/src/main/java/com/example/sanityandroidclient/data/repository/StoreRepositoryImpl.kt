@@ -1,11 +1,14 @@
 package com.example.sanityandroidclient.data.repository
 
+import com.example.sanityandroidclient.data.SanityConfig
 import com.example.sanityandroidclient.data.graphql.api.SanityGraphQlService
 import com.example.sanityandroidclient.data.graphql.dto.GraphQlRequest
 import com.example.sanityandroidclient.data.graphql.query.SanityGraphQlQueries
 import com.example.sanityandroidclient.data.groq.api.SanityService
+import com.example.sanityandroidclient.data.groq.dto.toDomain
 import com.example.sanityandroidclient.data.toDomain
 import com.example.sanityandroidclient.data.groq.query.SanityQueries
+import com.example.sanityandroidclient.domain.model.DashboardCard
 import com.example.sanityandroidclient.domain.model.Store
 import com.example.sanityandroidclient.domain.repository.StoreRepository
 import javax.inject.Inject
@@ -21,6 +24,12 @@ class StoreRepositoryImpl @Inject constructor(
             .result.map { storeDto ->
                 storeDto.toDomain()
             }
+    }
+
+    override suspend fun getDashboardCards(): Result<List<DashboardCard>> = runCatching {
+        sanityService.queryDashboardCards(
+            query = SanityQueries.DASHBOARD_CARDS,
+        ).result.map { it.toDomain() }
     }
 
     // GraphQL example

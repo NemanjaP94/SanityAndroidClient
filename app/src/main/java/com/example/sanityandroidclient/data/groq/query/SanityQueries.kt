@@ -10,5 +10,15 @@ object SanityQueries {
           city
         }
     """
+
+    const val DASHBOARD_CARDS = """
+        *[_type == "dashboardCard"] {
+          "id": _id,
+          cmsLabel,
+          title,
+          subtitle,
+          "imageUrl": image.asset->url
+        }
+    """
 }
 

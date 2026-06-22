@@ -4,7 +4,7 @@ import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
-import com.example.sanityandroidclient.ui.store.StoreListScreen
+import com.example.sanityandroidclient.ui.dashboard.DashboardCardsView
 import com.example.sanityandroidclient.ui.theme.SanityAndroidClientTheme
 import dagger.hilt.android.AndroidEntryPoint
 
@@ -15,7 +15,7 @@ class MainActivity : ComponentActivity() {
         enableEdgeToEdge()
         setContent {
             SanityAndroidClientTheme {
-                StoreListScreen()
+                DashboardCardsView() // Replace with StoreListScreen for example 2
             }
         }
     }
